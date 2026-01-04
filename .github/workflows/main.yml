@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Week 0 | Survival ↔ Creative Mode</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.14);
+      --text: #e5e7eb;
+      --muted: rgba(229,231,235,0.75);
+      --accent: #38bdf8;
+      --shadow: rgba(0,0,0,0.22);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin: 0;
+      min-height: 100svh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(56,189,248,0.16), transparent 60%),
+                  radial-gradient(1200px 800px at 80% 90%, rgba(168,85,247,0.14), transparent 60%),
+                  var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .app{
+      width: min(980px, 100%);
+      display: grid;
+      gap: 14px;
+    }
+
+    .header{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 18px 14px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .title{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1.2;
+    }
+    .title h1{
+      margin: 0;
+      font-size: clamp(18px, 2.8vw, 24px);
+      font-weight: 750;
+      letter-spacing: 0.2px;
+    }
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+    }
+
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .modeRow{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .modeName{
+      font-weight: 750;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+    .modeHint{
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .sliderWrap{
+      padding: 12px 12px 14px;
+      background: rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+    }
+
+    input[type="range"]{
+      width: 100%;
+      margin: 8px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .scale{
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pillRow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill{
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--muted);
+      user-select: none;
+    }
+    .pill strong{
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .big{
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .big strong{
+      color: var(--text);
+      font-weight: 780;
+    }
+    .muted{
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .divider{
+      height: 1px;
+      background: rgba(255,255,255,0.10);
+      margin: 14px 0;
+    }
+
+    .btnRow{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    button{
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+      width: fit-content;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+    }
+    button:active{
+      transform: translateY(0px);
+    }
+
+    .miniNote{
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.35);
+      color: var(--text);
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app" aria-label="Week 0 mode switcher app">
+    <section class="header">
+      <div class="title">
+        <h1>Week 0｜Survival ↔ Creative 思維模式切換</h1>
+        <span class="badge" id="badge">現在偏向：Survival</span>
+      </div>
+      <p class="sub">
+        拖曳滑桿，感受「只求完成」與「願意探索」的差異。這不是在比誰比較好，而是在練習看見自己此刻的狀態。
+      </p>
+    </section>
+
+    <section class="grid">
+      <section class="card" aria-label="controls">
+        <div class="modeRow">
+          <div>
+            <div class="modeName" id="modeName">Survival Mode</div>
+            <div class="modeHint" id="modeHint">目標：把事情做完</div>
+          </div>
+          <div class="modeHint" id="modeScore">偏生存 72%</div>
+        </div>
+
+        <div class="sliderWrap">
+          <label for="modeRange" class="sub" style="display:block;margin:0;">
+            思維位置（左：生存 / 右：創造）
+          </label>
+          <input id="modeRange" type="range" min="0" max="100" value="28" />
+          <div class="scale">
+            <span>Survival</span>
+            <span>Creative</span>
+          </div>
+        </div>
+
+        <div class="pillRow" id="pillRow" aria-label="traits"></div>
+
+        <div class="divider"></div>
+
+        <p class="big" id="mainText">
+          你現在比較像在 <strong>生存模式</strong>：先把任務完成、避免出錯，這能讓你快速前進，但也可能讓互動只剩「可用」。
+        </p>
+        <p class="muted" id="subText">
+          小練習：把「我要做對」改成「我想試試看」，先允許自己做一版很粗糙的原型。
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="btnRow">
+          <button id="btnNudge" type="button">給我一個推進小提示</button>
+          <button id="btnCopy" type="button">複製一句章節可用金句</button>
+        </div>
+        <p class="miniNote" id="footerNote" style="margin-top:10px;">
+          你可以把「金句」貼回 Chapter 0 的文字段落，或放在 QR Code 旁當導讀句。
+        </p>
+      </section>
+
+      <section class="card" aria-label="explain">
+        <p class="big" style="margin:0 0 10px;">
+          這個互動在做什麼？
+        </p>
+        <p class="muted" style="margin:0;">
+          你拖曳的不是滑桿，而是你看待「設計」的角度。\n          <br><br>
+          當你偏向生存模式時，介面會更「功能導向」：資訊更少、語氣更短、回饋更直接。\n          <br><br>
+          當你偏向創造模式時，介面會更「體驗導向」：語氣更邀請、回饋更細緻、鼓勵你探索。\n          <br><br>
+          目的不是把你推去某一端，而是讓你感受到：<strong>設計者的狀態，會改變使用者的感覺。</strong>
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="big" style="margin:0 0 8px;">給課本讀者的引導句（可直接用）</p>
+        <p class="muted" id="readerLine" style="margin:0;">
+          掃描後先不要急著評價自己，只要觀察：你現在比較像在哪一邊？
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const range = document.getElementById("modeRange");
+    const badge = document.getElementById("badge");
+    const modeName = document.getElementById("modeName");
+    const modeHint = document.getElementById("modeHint");
+    const modeScore = document.getElementById("modeScore");
+    const pillRow = document.getElementById("pillRow");
+    const mainText = document.getElementById("mainText");
+    const subText = document.getElementById("subText");
+    const btnNudge = document.getElementById("btnNudge");
+    const btnCopy = document.getElementById("btnCopy");
+    const readerLine = document.getElementById("readerLine");
+    const toast = document.getElementById("toast");
+
+    const survival = {
+      key: "Survival",
+      title: "Survival Mode",
+      hint: "目標：把事情做完",
+      traits: [
+        ["焦點", "完成任務"],
+        ["策略", "避免出錯"],
+        ["面對未知", "先求穩定"],
+        ["互動風格", "直接、必要即可"]
+      ],
+      main: "你現在比較像在 <strong>生存模式</strong>：先把任務完成、避免出錯，這能讓你快速前進，但也可能讓互動只剩「可用」。",
+      sub: "小練習：把「我要做對」改成「我想試試看」，先允許自己做一版很粗糙的原型。",
+      reader: "掃描後先不要急著評價自己，只要觀察：你現在比較像在哪一邊？"
+    };
+
+    const creative = {
+      key: "Creative",
+      title: "Creative Mode",
+      hint: "目標：把體驗做出感覺",
+      traits: [
+        ["焦點", "使用者感受"],
+        ["策略", "探索可能性"],
+        ["面對未知", "先試再調"],
+        ["互動風格", "邀請、回饋更細"]
+      ],
+      main: "你現在比較像在 <strong>創造模式</strong>：你願意探索、願意試錯，互動不只是完成任務，而是把「感覺」設計出來。",
+      sub: "小練習：把同一個功能做兩版，刻意改變語氣與回饋，看看哪一版讓人更想繼續用。",
+      reader: "你不需要選邊站，只要問：我現在需要效率，還是需要一點空間去創造？"
+    };
+
+    const nudges = {
+      survival: [
+        "先把目標縮小：只做最小可用版本（MVP），讓自己先動起來。",
+        "把評分標準改成「完成一版」而不是「完成完美」。",
+        "把任務切成 10 分鐘單位：做完一小段就停下來呼吸。"
+      ],
+      creative: [
+        "先做一個你自己會想用的互動回饋，再回頭補齊功能。",
+        "把「怕做錯」改成「我在收集證據」：用一個小測試驗證想法。",
+        "刻意加入一個讓人微笑的細節，然後觀察它帶來的改變。"
+      ]
+    };
+
+    const quotes = [
+      "設計不是把功能塞進去，而是把感覺做出來。",
+      "我卡住的時候，問題常常不在技術，而在我是不是還在生存模式。",
+      "互動不只是可用，而是能把人帶到某種狀態。",
+      "當我願意試錯，設計才開始有了生命。"
+    ];
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function pick(arr){
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function renderTraits(traits){
+      pillRow.innerHTML = "";
+      for (const [k, v] of traits){
+        const el = document.createElement("div");
+        el.className = "pill";
+        el.innerHTML = `<strong>${k}</strong>：${v}`;
+        pillRow.appendChild(el);
+      }
+    }
+
+    function setTheme(value){
+      const t = clamp(value, 0, 100);
+      const creativeWeight = t / 100;      // 0 -> survival, 1 -> creative
+      const survivalWeight = 1 - creativeWeight;
+
+      const bgR = Math.round(15 * survivalWeight + 10 * creativeWeight);
+      const bgG = Math.round(23 * survivalWeight + 20 * creativeWeight);
+      const bgB = Math.round(42 * survivalWeight + 60 * creativeWeight);
+
+      const accent = creativeWeight < 0.5 ? "#38bdf8" : "#a855f7";
+      document.documentElement.style.setProperty("--bg", `rgb(${bgR},${bgG},${bgB})`);
+      document.documentElement.style.setProperty("--accent", accent);
+
+      const state = (t < 50) ? survival : creative;
+      const bias = (t < 50) ? "偏生存" : "偏創造";
+      const pct = (t < 50) ? Math.round((50 - t) * 2) : Math.round((t - 50) * 2);
+
+      badge.textContent = `現在偏向：${state.key}`;
+      modeName.textContent = state.title;
+      modeHint.textContent = state.hint;
+      modeScore.textContent = `${bias} ${pct}%`;
+
+      renderTraits(state.traits);
+      mainText.innerHTML = state.main;
+      subText.textContent = state.sub;
+      readerLine.textContent = state.reader;
+    }
+
+    range.addEventListener("input", () => setTheme(Number(range.value)));
+
+    btnNudge.addEventListener("click", () => {
+      const t = Number(range.value);
+      const list = (t < 50) ? nudges.survival : nudges.creative;
+      const msg = pick(list);
+      showToast(msg);
+      subText.textContent = msg;
+    });
+
+    btnCopy.addEventListener("click", async () => {
+      const q = pick(quotes);
+      try{
+        await navigator.clipboard.writeText(q);
+        showToast("已複製：可貼回 Chapter 0");
+      }catch(e){
+        showToast("複製失敗：你的瀏覽器可能不允許剪貼簿");
+      }
+    });
+
+    setTheme(Number(range.value));
+  </script>
+</body>
+</html>
